@@ -24,7 +24,8 @@ bad()  { printf '  \033[31mFAIL\033[0m %s\n' "$*"; fail=1; }
 hdr "1. Identity: author and committer email of every commit"
 emails=$(git log --all --format='%ae%n%ce' | sort -u)
 echo "$emails" | sed 's/^/    /'
-if echo "$emails" | grep -qv '@users\.noreply\.github\.com$'; then
+# allowed: your noreply address, bots' noreply addresses, and noreply@github.com (GitHub itself commits merged PRs)
+if echo "$emails" | grep -qvE '^noreply@github\.com$|@users\.noreply\.github\.com$'; then
   bad "a commit carries a real email; fix with: git commit --amend --reset-author --no-edit (or rebase for older commits)"
 else pass "every commit uses a noreply address"; fi
 
