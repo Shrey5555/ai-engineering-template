@@ -1,6 +1,6 @@
 # ai-engineering-template
 
-The engineering baseline every one of my AI projects starts from: uv (hash-locked dependencies), ruff, pyright, pytest, pre-commit with gitleaks secret scanning, agent instructions for coding agents (`AGENTS.md`), and a pre-push audit for public repos.
+The engineering baseline every one of my AI projects starts from: uv (hash-locked dependencies), ruff, pyright, pytest, pre-commit with gitleaks secret scanning, instructions for coding agents (`AGENTS.md`), and a pre-push audit for public repos.
 
 Start a project from it:
 ```bash
